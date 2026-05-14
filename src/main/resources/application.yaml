@@ -1,0 +1,60 @@
+spring:
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: noreply.rivarly@gmail.com
+    password: nnklafymnzmobgos
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+  application:
+    name: rivarly
+
+
+  config:
+    import: "optional:file:./src/main/resources/secrets.yaml"
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/your_database?serverTimezone=UTC
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    show-sql: true
+
+    hibernate:
+      ddl-auto: update
+
+
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        highlight_sql: true
+        jdbc:
+          batch_size: 50
+        order_inserts: true
+
+    defer-datasource-initialization: true
+
+  docker:
+
+    compose:
+      lifecycle-management: start-only
+
+minio:
+  url: http://localhost:9000
+  bucket-name: rivarlyimages
+
+cors:
+  allowedOrigin: "http://localhost:5173"
+
+jwt:
+  expirationTime: 86400000
+
+logging:
+  level:
+    org.hibernate.orm.jdbc.bind: TRACE
